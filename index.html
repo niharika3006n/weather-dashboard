@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- using outfit from google fonts, looks clean -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  </head>
+
+  <body>
+
+    <!-- soft glowing blobs in bg, purely decorative -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="app">
+
+      <!-- hero shown on first load, hides after search -->
+      <div id="heroSection" class="hero-section">
+
+        <!-- floating animated icon at top -->
+        <div class="hero-icon-wrap">
+          <img
+            src="https://basmilius.github.io/weather-icons/production/fill/all/partly-cloudy-day.svg"
+            alt="Weather"
+            class="hero-icon"
+          />
+        </div>
+
+        <h1 class="hero-title">WeatherNow</h1>
+        <p class="hero-subtitle">Real-time weather for any city in the world</p>
+
+        <section class="search-section">
+          <div class="search-bar">
+            <input type="text" id="cityInput" placeholder="Search for a city..." />
+            <button id="searchBtn">Search</button>
+          </div>
+          <!-- fallback if user doesn't want to type -->
+          <button id="locationBtn">📍 Use My Location</button>
+        </section>
+
+        <!-- quick shortcuts so users can try the app right away -->
+        <div class="suggestions">
+          <span class="suggest-label">Popular:</span>
+          <button class="suggest-btn" data-city="London">London</button>
+          <button class="suggest-btn" data-city="Tokyo">Tokyo</button>
+          <button class="suggest-btn" data-city="New York">New York</button>
+          <button class="suggest-btn" data-city="Chennai">Chennai</button>
+        </div>
+
+      </div>
+
+      <!-- only shows if city not found or something breaks -->
+      <p id="errorMsg" class="error-msg hidden">City not found. Please try again.</p>
+
+      <!-- shown while waiting for API response -->
+      <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <p>Fetching weather...</p>
+      </div>
+
+      <!-- main weather card, hidden until data loads -->
+      <section id="weatherCard" class="weather-card hidden">
+
+        <div class="weather-header">
+          <h2 id="cityName"></h2>
+          <p id="weatherDate"></p>
+        </div>
+
+        <div class="weather-main">
+          <img id="weatherIcon" src="" alt="Weather icon" />
+          <div class="temp-block">
+            <h3 id="temperature"></h3>
+            <!-- toggle between C and F -->
+            <div class="unit-toggle">
+              <button id="celsiusBtn" class="active-unit">°C</button>
+              <span>|</span>
+              <button id="fahrenheitBtn">°F</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="weatherDesc" class="weather-desc"></p>
+
+        <!-- extra info row -->
+        <div class="weather-details">
+          <div class="detail-item">
+            <span class="detail-icon">💧</span>
+            <span class="detail-label">Humidity</span>
+            <span id="humidity" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">💨</span>
+            <span class="detail-label">Wind Speed</span>
+            <span id="windSpeed" class="detail-value"></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">🌡️</span>
+            <span class="detail-label">Feels Like</span>
+            <span id="feelsLike" class="detail-value"></span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- forecast also hidden until data loads -->
+      <section id="forecastSection" class="forecast-section hidden">
+        <h3 class="forecast-title">5-Day Forecast</h3>
+        <!-- JS builds these cards dynamically -->
+        <div id="forecastCards" class="forecast-cards"></div>
+      </section>
+
+    </div>
+
+    <!-- script at the bottom so HTML loads first -->
+    <script src="script.js"></script>
+  </body>
+</html>
